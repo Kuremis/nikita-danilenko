@@ -194,7 +194,7 @@
         if (name === 'wave') {
           return {
             x: Math.sin(i * 1.02) * cw * mx * 1.65,
-            y: cy + t * cw * 0.40,
+            y: cy + t * cw * 0.62,
             z: Math.cos(i * 1.02) * cw * 0.35,
             rx: 4 + Math.cos(i * 1.02) * 6,
             ry: -Math.sin(i * 1.02) * 32,
@@ -216,18 +216,33 @@
           };
         }
         if (name === 'arc') {
+          /* На телефоне арка — два ряда (4 + 3) с приподнятыми краями:
+             так каждая карточка видна целиком и по ней легко попасть. */
+          if (i < 4) {
+            const edge = i === 0 || i === 3;
+            return {
+              x: (i - 1.5) * cw * 0.64,
+              y: cy - cw * 0.58 + (edge ? cw * 0.16 : 0),
+              z: edge ? cw * 0.10 : 0,
+              rx: 3,
+              ry: i < 2 ? 15 : -15,
+              rz: (i - 1.5) * 5,
+              s: 1, o: 1
+            };
+          }
           return {
-            x: a * cw * mx * 2.35,
-            y: cy - (1 - a * a) * cw * 0.70 + cw * 0.33,
-            z: (1 - Math.abs(a)) * cw * 0.35,
-            rx: 4 + (1 - a * a) * 8,
-            ry: -a * 24, rz: a * 25,
+            x: (i - 5) * cw * 0.64,
+            y: cy + cw * 0.56,
+            z: cw * 0.06,
+            rx: 3,
+            ry: (i - 5) * 10,
+            rz: (i - 5) * 4,
             s: 1, o: 1
           };
         }
         return {
           x: t * cw * mx + (i % 2 ? cw * 0.045 : -cw * 0.045),
-          y: cy + t * cw * 0.44,
+          y: cy + t * cw * 0.62,
           z: (i % 2 ? cw * 0.14 : -cw * 0.08) - cw * 0.04,
           rx: 4 + (i % 3) * 2.5,
           ry: -26 + i * 7,
@@ -282,16 +297,16 @@
     function openPose(i, E) {
       const { cw, W, H, narrow } = E;
       if (narrow) {
-        const sheetH = viewEl ? (viewEl.offsetHeight || H * 0.46) : H * 0.46;
-        const top = 90, bottom = H - sheetH - 24;
-        const availH = Math.max(150, bottom - top);
-        const s = clamp(Math.min((W - 30) / (2.02 * cw), (availH * 0.9) / cw), 1.0, 1.85);
+        const sheetH = viewEl ? (viewEl.offsetHeight || H * 0.5) : H * 0.5;
+        const top = 92, bottom = H - sheetH - 16;
+        const availH = Math.max(92, bottom - top);
+        const s = clamp(Math.min((W - 50) / (2.05 * cw), (availH * 0.82) / (cw * 1.16)), 0.72, 1.7);
         const wc = cw * s;
-        return { x: 0.32 * wc, y: (top + bottom) * 0.5 - H * 0.5, z: 60, rx: 2, ry: 9, rz: 0, s, o: 1 };
+        return { x: 0.60 * wc, y: (top + bottom) * 0.5 - H * 0.5, z: 60, rx: 2, ry: 9, rz: 0, s, o: 1 };
       }
       const gut = Math.max(20, Math.min(64, W * 0.04));
       const rightOff = Math.max(gut, (W - 1560) / 2 + gut);
-      const panelW = Math.min(500, W * 0.4);
+      const panelW = Math.min(560, W * 0.43);
       const freeW = Math.max(320, W - panelW - rightOff - gut);
       const s = clamp(Math.min(1.85, (freeW - 40) / (2.5 * cw), (H * 0.56) / cw), 0.78, 1.85);
       const wc = cw * s;
@@ -845,6 +860,25 @@
   }
 
   const giant = $('#footer-giant');
+  function fitGiant() {
+    const span = giant ? $('span', giant) : null;
+    if (!span) return;
+    const cs = getComputedStyle(giant);
+    const avail = giant.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    if (avail <= 0) return;
+    span.style.fontSize = '100px';
+    const w100 = span.getBoundingClientRect().width;
+    if (!w100) return;
+    const size = clamp((avail / w100) * 100 * 0.995, 26, 286);
+    span.style.fontSize = size.toFixed(2) + 'px';
+  }
+  if (giant) {
+    fitGiant();
+    window.addEventListener('resize', fitGiant);
+    window.addEventListener('load', fitGiant);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitGiant).catch(() => {});
+    if ('ResizeObserver' in window && giant.parentElement) new ResizeObserver(fitGiant).observe(giant.parentElement);
+  }
   const stats = $$('.stat');
   function countUp(el) {
     const span = $('.stat-num span', el);
