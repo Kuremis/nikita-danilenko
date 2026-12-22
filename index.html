@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Никита Даниленко — ведущий и режиссёр праздников в Хабаровске</title>
+  <meta name="theme-color" content="#0B0B0C">
+  <meta name="description" content="Никита Даниленко — ведущий и режиссёр праздников в Хабаровске. Свой диджей, техническая команда, фото, видео, рилсы и фотозоны. Запишем личный трек для свадьбы или юбилея.">
+  <meta property="og:title" content="Никита Даниленко — ведущий и режиссёр праздников в Хабаровске">
+  <meta property="og:description" content="Веду свадьбы, юбилеи и корпоративы. Вместе с командой организуем звук, съёмку и фотозону. Можем записать песню про вас.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:image" content="assets/media/nikita.webp">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/cormorant-garamond-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/lenis.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.7a1.6 1.6 0 0 1 2.45-1.36l12 7.3a1.6 1.6 0 0 1 0 2.72l-12 7.3A1.6 1.6 0 0 1 6 19.3Z" fill="currentColor"/></symbol>
+    <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18m-14 4h.3m4.5 0h.3m4.5 0h.3M7 17.5h.3m4.5 0h.3"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+    <symbol id="arrow-left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M2 9h4l5-4v14l-5-4H2ZM15 8a5 5 0 0 1 0 8m3-11a9 9 0 0 1 0 14"/></symbol>
+    <symbol id="tg" viewBox="0 0 24 24"><path fill="currentColor" d="M3 10.6 20.25 4c1.33-.56 1.93.3 1.67 1.64l-2.96 13.95c-.25 1.2-.98 1.46-1.94.85l-6.1-4.47c-.8-.59-.7-.95.07-1.69l6.03-5.67c.43-.43.13-.71-.42-.36l-8.12 5.24c-.56.35-1.06.45-1.81.21l-3.72-1.14c-1.51-.47-1.46-1.34.05-1.96Z"/></symbol>
+    <symbol id="wa" viewBox="0 0 24 24"><path d="M3 21l1.37-4.71A9.1 9.1 0 1 1 7.96 20L3 21Z"/><path fill="currentColor" d="M9.3 6.9c-.35-.08-.72-.07-1.02.04-.62.25-1.47 1.4-1.39 2.61.25 3.52 4.78 7.58 8.44 7.6 1.4-.05 2.48-1.18 2.38-2.42-.03-.38-2.5-1.6-2.87-1.49-.29.09-.72.94-1.13 1.16-.46.26-2-.79-2.52-1.31-.7-.7-1.62-1.75-1.35-2.22.22-.38.96-1 .84-1.42-.19-.68-1.01-2.45-1.38-2.55Z"/></symbol>
+    <symbol id="max" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 1.4A10.4 10.4 0 0 1 22.5 12 10.55 10.55 0 0 1 12 22.55c-2.2 0-3.98-.48-5.45-1.6-.99.75-3.2 1.15-3.98.3-.83-.9-.28-2.94-.51-4.1-.27-1.39-.78-3.08-.78-5.36C1.28 5.98 6 1.4 12 1.4Zm.05 5.22a5.49 5.49 0 0 0-5.52 5.54c0 1.9.58 3.94 1.62 5.38.19.24.57.2.65-.09l.31-.91a5.34 5.34 0 0 0 2.94.88 5.4 5.4 0 1 0 0-10.8Z"/></symbol>
+    <symbol id="spark" viewBox="0 0 32 32"><path fill="currentColor" d="M16 0C17.7 12.6 19.4 14.3 32 16 19.4 17.7 17.7 19.4 16 32 14.3 19.4 12.6 17.7 0 16 12.6 14.3 14.3 12.6 16 0Z"/></symbol>
+    <symbol id="drag" viewBox="0 0 24 24"><path d="M3 12h18M7 8l-4 4 4 4m10-8 4 4-4 4"/></symbol>
+  </svg>
+
+  <a class="skip" href="#about">К содержанию</a>
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+  <header class="mast-wrap" id="top">
+    <div class="mast" id="mast">
+      <a class="brand" href="#hero" aria-label="Никита Даниленко, в начало">
+        <img src="assets/mark.svg" width="46" height="32" alt="">
+        <span class="brand-name">Никита Даниленко</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <a href="#about" data-nav="about">Обо мне</a>
+        <a href="#team" data-nav="team">Команда</a>
+        <a href="#fonoteka" data-nav="fonoteka">Фонотека</a>
+        <a href="#formats" data-nav="formats">Форматы</a>
+        <a href="#contacts" data-nav="contacts">Контакты</a>
+      </nav>
+      <button class="pill pill-milk top-cta" type="button" data-book>
+        <svg class="icon" aria-hidden="true"><use href="#cal"/></svg>Обсудить дату
+      </button>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-overlay" aria-label="Открыть меню">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu-overlay" id="menu-overlay" role="dialog" aria-modal="true" aria-label="Меню" inert>
+    <nav class="menu-nav" aria-label="Меню на телефоне">
+      <a href="#about"><span>01</span>Обо мне</a>
+      <a href="#fonoteka"><span>02</span>Фонотека</a>
+      <a href="#formats"><span>03</span>Форматы</a>
+      <a href="#contacts"><span>04</span>Контакты</a>
+    </nav>
+    <div class="menu-foot">
+      <button class="pill pill-milk pill-lg" type="button" data-book>
+        <svg class="icon" aria-hidden="true"><use href="#cal"/></svg>Обсудить дату
+      </button>
+      <div class="menu-social">
+        <a href="https://t.me/NIKITADANILENKO5" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://wa.me/79098435385" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://max.ru/u/f9LHodD0cOId_q2gKdFZ3039vsgPIArtLjfTrkmuejmIIy6oIXv6qQ559R4" target="_blank" rel="noopener">MAX</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ───────────── HERO ───────────── -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-orbit" id="hero-orbit" aria-hidden="true">
+        <span class="hero-orbit-inner"></span>
+        <span class="hero-rim"></span>
+      </div>
+      <div class="hero-inner frame">
+        <p class="hero-role"><span class="disc-dot" aria-hidden="true"></span>Ведущий и режиссёр праздников</p>
+        <h1 class="hero-title" id="hero-title">
+          <span class="line"><span class="line-in">Никита</span></span>
+          <span class="line line-italic"><span class="line-in"><em>Даниленко</em></span></span>
+        </h1>
+        <p class="hero-sub">а ещё
+          <span class="script hero-script">звукорежиссёр
+            <svg viewBox="0 0 219 21" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M3 16C47 4 136-1 213 6c-44-1-113 4-151 11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </p>
+      </div>
+      <div class="hero-foot frame">
+        <span class="hero-place"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Хабаровск</span>
+        <a class="scroll-cue" href="#about" aria-label="Листайте к разделу обо мне"><span class="scroll-line" aria-hidden="true"></span><span>листайте</span></a>
+        <div class="social">
+          <a href="https://t.me/NIKITADANILENKO5" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg class="icon" aria-hidden="true"><use href="#tg"/></svg></a>
+          <a href="https://wa.me/79098435385" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg></a>
+          <a href="https://max.ru/u/f9LHodD0cOId_q2gKdFZ3039vsgPIArtLjfTrkmuejmIIy6oIXv6qQ559R4" target="_blank" rel="noopener" aria-label="MAX" title="MAX"><svg class="icon" aria-hidden="true"><use href="#max"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── ABOUT + TEAM (milk) ───────────── -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="frame">
+        <div class="about-head">
+          <div class="about-title-wrap" data-reveal>
+            <p class="kicker"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg>Обо мне</p>
+            <h2 class="display" id="about-title">
+              <span class="mask"><span>У меня есть сценарий.</span></span>
+              <span class="mask" style="--d:.12s"><span><em>У зала — тоже.</em></span></span>
+            </h2>
+          </div>
+          <div class="about-lead" data-reveal style="--d:.2s">
+            <p class="story">Я актёр. На&nbsp;сцене я слушаю партнёра, а&nbsp;на&nbsp;празднике&nbsp;— весь зал. Иногда одна реплика гостя меняет ход вечера. Вот как это бывает.</p>
+            <button type="button" class="pill pill-ink dialogue" data-album-open="stage" data-start="16.8">
+              <svg class="icon" aria-hidden="true"><use href="#play"/></svg>Смотреть диалог<span class="pill-meta">00:10</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="about-gallery">
+          <figure class="shot shot-stage" data-reveal>
+            <div class="shot-img wipe"><img src="assets/media/img-4836-2.webp" width="1200" height="1600" loading="lazy" decoding="async" alt="Никита и другие актёры на сцене перед зрителями"></div>
+          </figure>
+          <figure class="shot shot-laugh" data-reveal style="--d:.14s">
+            <div class="shot-img wipe"><img src="assets/media/laughter-6642.webp" width="1086" height="1448" loading="lazy" decoding="async" alt="Никита смеётся вместе с гостьей на празднике"></div>
+            <figcaption class="script caption-laugh" aria-hidden="true">бла-бла-бла
+              <svg viewBox="0 0 165 32" preserveAspectRatio="none" fill="none"><path d="M3 25 Q61 10 151 7 C106 9 44 14 12 20 Q108 11 162 12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </figcaption>
+          </figure>
+          <figure class="polaroid" data-reveal style="--d:.26s">
+            <div class="polaroid-card">
+              <button type="button" class="early-print" aria-label="Увеличить детскую фотографию" aria-haspopup="dialog">
+                <img src="assets/media/childhood.jpg" width="553" height="740" loading="lazy" decoding="async" alt="Никита в детстве в костюме и с бабочкой">
+              </button>
+            </div>
+            <figcaption class="script">Судя по бабочке, с&nbsp;профессией я&nbsp;определился рано.</figcaption>
+          </figure>
+        </div>
+
+        <div class="stats" aria-label="Коротко в цифрах">
+          <div class="stat" data-count="5">
+            <div class="stat-num"><span>5</span></div>
+            <div class="stat-label">форматов праздников</div>
+          </div>
+          <div class="stat" data-count="7">
+            <div class="stat-num"><span>7</span></div>
+            <div class="stat-label">услуг в одной команде: звук, съёмка, декор и личный трек</div>
+          </div>
+          <div class="stat" data-count="0">
+            <div class="stat-num"><span>0</span></div>
+            <div class="stat-label">лишних забот у вас в день праздника</div>
+          </div>
+        </div>
+
+        <section class="crew" id="team" aria-labelledby="team-title">
+          <div class="crew-head" data-reveal>
+            <h3 class="display display-sm" id="team-title"><span class="mask"><span>Моя <em>команда</em></span></span></h3>
+            <div class="crew-intro">
+              <p>Я работаю со&nbsp;своим диджеем и&nbsp;технической командой. Вместе мы&nbsp;берём на&nbsp;себя большинство задач по&nbsp;подготовке праздника.</p>
+              <a class="crew-partner" href="https://429crew.ru/" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="#spark"/></svg>
+                <span>За&nbsp;фото, видео и&nbsp;декор отвечает <span class="crew-name">команда <i>429</i></span></span>
+                <svg class="icon icon-end" aria-hidden="true"><use href="#arrow-up-right"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="crew-list">
+            <article class="crew-item" data-reveal>
+              <span class="disc-dot" aria-hidden="true"></span>
+              <h4>Музыка и техника</h4>
+              <p>С&nbsp;диджеем соберём плейлист. Техническая команда подберёт колонки и&nbsp;микрофоны под ваш зал, привезёт оборудование и&nbsp;проверит звук до&nbsp;прихода гостей.</p>
+            </article>
+            <article class="crew-item" data-reveal style="--d:.1s">
+              <span class="disc-dot" aria-hidden="true"></span>
+              <h4>Фото, видео и рилсы</h4>
+              <p>Фотографы поймают улыбки за&nbsp;столом, видеографы снимут первый танец и&nbsp;тосты, а&nbsp;рилсмейкеры соберут короткие ролики для соцсетей.</p>
+            </article>
+            <article class="crew-item" data-reveal style="--d:.2s">
+              <span class="disc-dot" aria-hidden="true"></span>
+              <h4>Фотозона</h4>
+              <p>Дизайнеры фотозон подберут цвета и&nbsp;декор в&nbsp;стиле вашего праздника. Продумают, где встать всей семьёй, чтобы каждый попал в&nbsp;кадр.</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ───────────── FONOTEKA — 3D CD ARCHIVE (black, pinned) ───────────── -->
+    <section class="fonoteka" id="fonoteka" aria-labelledby="fono-title">
+      <div class="fono-sticky">
+        <div class="fono-bg" aria-hidden="true"></div>
+        <div class="fono-head frame">
+          <div>
+            <p class="kicker kicker-light"><span class="disc-dot" aria-hidden="true"></span>Фонотека</p>
+            <h2 class="display display-light" id="fono-title">Личная <em>фонотека</em></h2>
+          </div>
+          <p class="fono-lead">Видео и&nbsp;кадры, которые не&nbsp;вошли в&nbsp;остальные разделы. Потяните сцену, чтобы повернуть кейсы, и&nbsp;нажмите на&nbsp;любой — внутри диск и&nbsp;сам альбом.</p>
+        </div>
+
+        <div class="case-stage" id="case-stage" aria-label="3D-библиотека кейсов">
+          <div class="case-world" id="case-world"></div>
+          <noscript><p class="fono-noscript">Включите JavaScript, чтобы открыть 3D-фонотеку.</p></noscript>
+        </div>
+
+        <div class="fono-controls frame" id="fono-controls">
+          <div class="layouts" role="tablist" aria-label="Раскладка кейсов">
+            <button class="layout-tab is-active" type="button" role="tab" aria-selected="true" data-layout="cascade">Каскад</button>
+            <button class="layout-tab" type="button" role="tab" aria-selected="false" data-layout="wave">Волна</button>
+            <button class="layout-tab" type="button" role="tab" aria-selected="false" data-layout="shelf">Полка</button>
+            <button class="layout-tab" type="button" role="tab" aria-selected="false" data-layout="arc">Арка</button>
+          </div>
+          <p class="fono-hint"><svg class="icon" aria-hidden="true"><use href="#drag"/></svg><span class="hint-long">Тяните сцену · нажмите на кейс</span><span class="hint-short">Нажмите на кейс</span></p>
+          <p class="fono-count" aria-hidden="true">7 альбомов</p>
+        </div>
+
+        <aside class="case-view" id="case-view" aria-label="Открытый альбом" inert>
+          <div class="case-info">
+            <div class="case-topline"><span class="case-cat" id="view-cat"></span><span class="case-kind" id="view-kind"></span></div>
+            <h3 class="case-title" id="view-title"></h3>
+            <p class="case-desc" id="view-desc"></p>
+            <div class="case-media" id="view-media"></div>
+            <div class="case-foot">
+              <button class="pill pill-milk" type="button" data-book>Обсудить такой вечер</button>
+              <div class="case-nav">
+                <button class="round-btn" id="view-prev" type="button" aria-label="Предыдущий альбом"><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg></button>
+                <button class="round-btn" id="view-next" type="button" aria-label="Следующий альбом"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <button class="back-btn" id="case-back" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg>Назад</button>
+        <p class="sr" id="fono-status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ───────────── TICKER ───────────── -->
+    <section class="ticker" aria-label="Дальше — форматы праздников">
+      <div class="ticker-track" id="ticker-track" aria-hidden="true">
+        <div class="ticker-group">
+          <span>дальше — <em>форматы</em></span><i class="disc-dot"></i>
+          <span>свадьбы</span><i class="disc-dot"></i>
+          <span><em>юбилеи</em></span><i class="disc-dot"></i>
+          <span>корпоративы</span><i class="disc-dot"></i>
+          <span><em>детские праздники</em></span><i class="disc-dot"></i>
+        </div>
+        <div class="ticker-group">
+          <span>дальше — <em>форматы</em></span><i class="disc-dot"></i>
+          <span>свадьбы</span><i class="disc-dot"></i>
+          <span><em>юбилеи</em></span><i class="disc-dot"></i>
+          <span>корпоративы</span><i class="disc-dot"></i>
+          <span><em>детские праздники</em></span><i class="disc-dot"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── FORMATS (milk, sticky media + giant accordion) ───────────── -->
+    <section class="formats" id="formats" aria-labelledby="formats-title">
+      <div class="frame">
+        <div class="formats-head" data-reveal>
+          <div>
+            <p class="kicker"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg>Форматы</p>
+            <h2 class="display" id="formats-title">
+              <span class="mask"><span>Что <em>отмечаем?</em></span></span>
+            </h2>
+          </div>
+          <p class="formats-lead">Четыре повода собрать всех, кого любите. А&nbsp;если повод не&nbsp;в&nbsp;списке — придумаем формат под вас.</p>
+        </div>
+
+        <div class="format-grid">
+          <div class="format-media" aria-hidden="true">
+            <div class="format-frame">
+              <img class="is-active" src="assets/media/birthday-9642.webp" width="1200" height="1600" loading="lazy" decoding="async" alt="">
+              <img src="assets/media/wedding.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="">
+              <img src="assets/media/lights.webp" width="1500" height="2001" loading="lazy" decoding="async" alt="">
+              <img src="assets/media/pearls.webp" width="1000" height="1334" loading="lazy" decoding="async" alt="">
+              <div class="format-badge"><span id="format-index">01</span><span>/ 04</span></div>
+            </div>
+            <p class="format-caption"><span class="script">выберите формат</span><span id="format-caption">День рождения и юбилей</span></p>
+          </div>
+
+          <div class="format-list" id="format-list">
+            <div class="format-item is-open">
+              <h3><button class="format-btn" id="fmt-btn-0" type="button" aria-expanded="true" aria-controls="fmt-panel-0"><span class="disc-dot" aria-hidden="true"></span><span>День рождения и юбилей</span></button></h3>
+              <div class="format-panel" id="fmt-panel-0" role="region" aria-labelledby="fmt-btn-0">
+                <div class="format-panel-inner">
+                  <img class="format-inline" src="assets/media/birthday-9642.webp" width="1200" height="1600" loading="lazy" decoding="async" alt="Никита в бордовой рубашке и чёрном пиджаке держит красную ленту у ёлки">
+                  <p>Напомню о&nbsp;самых ярких моментах вашей жизни и&nbsp;добавлю к&nbsp;ним ещё один.</p>
+                  <button class="text-link" type="button" data-book>Обсудить формат <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></button>
+                </div>
+              </div>
+            </div>
+            <div class="format-item">
+              <h3><button class="format-btn" id="fmt-btn-1" type="button" aria-expanded="false" aria-controls="fmt-panel-1"><span class="disc-dot" aria-hidden="true"></span><span>Свадьба</span></button></h3>
+              <div class="format-panel" id="fmt-panel-1" role="region" aria-labelledby="fmt-btn-1">
+                <div class="format-panel-inner">
+                  <img class="format-inline" src="assets/media/wedding.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="Никита в пиджаке на фоне жемчужных нитей">
+                  <p>Проведу вас по&nbsp;страницам вашей истории любви и&nbsp;помогу красиво открыть новую главу.</p>
+                  <button class="text-link" type="button" data-book>Обсудить формат <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></button>
+                </div>
+              </div>
+            </div>
+            <div class="format-item">
+              <h3><button class="format-btn" id="fmt-btn-2" type="button" aria-expanded="false" aria-controls="fmt-panel-2"><span class="disc-dot" aria-hidden="true"></span><span>Корпоратив</span></button></h3>
+              <div class="format-panel" id="fmt-panel-2" role="region" aria-labelledby="fmt-btn-2">
+                <div class="format-panel-inner">
+                  <img class="format-inline" src="assets/media/lights.webp" width="1500" height="2001" loading="lazy" decoding="async" alt="Гости в зале">
+                  <p>Организую ту самую встречу с&nbsp;коллегами, которую захочется продлить.</p>
+                  <button class="text-link" type="button" data-book>Обсудить формат <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></button>
+                </div>
+              </div>
+            </div>
+            <div class="format-item">
+              <h3><button class="format-btn" id="fmt-btn-3" type="button" aria-expanded="false" aria-controls="fmt-panel-3"><span class="disc-dot" aria-hidden="true"></span><span>Детский праздник</span></button></h3>
+              <div class="format-panel" id="fmt-panel-3" role="region" aria-labelledby="fmt-btn-3">
+                <div class="format-panel-inner">
+                  <img class="format-inline" src="assets/media/pearls.webp" width="1000" height="1334" loading="lazy" decoding="async" alt="Никита дурачится">
+                  <p>Превращу детские фантазии в&nbsp;настоящее приключение, где каждый станет главным героем.</p>
+                  <button class="text-link" type="button" data-book>Обсудить формат <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── FOOTER (wine, big type) ───────────── -->
+    <footer class="footer" id="contacts" aria-labelledby="contact-title">
+      <div class="frame footer-top">
+        <div class="footer-main" data-reveal>
+          <p class="footer-note"><span class="script">на связи, Никита</span></p>
+          <h2 class="display display-light" id="contact-title">
+            <span class="mask"><span>Когда</span></span>
+            <span class="mask" style="--d:.12s"><span><em>встречаемся?</em></span></span>
+          </h2>
+        </div>
+        <div class="footer-side" data-reveal style="--d:.2s">
+          <p>Расскажите, какой праздник задумали. Подскажу дату, формат и&nbsp;что возьмёт на&nbsp;себя команда.</p>
+          <button class="pill pill-milk pill-lg" type="button" data-book><svg class="icon" aria-hidden="true"><use href="#cal"/></svg>Обсудить дату</button>
+          <div class="footer-links">
+            <a href="https://t.me/NIKITADANILENKO5" target="_blank" rel="noopener">Telegram</a>
+            <a href="https://wa.me/79098435385" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="https://max.ru/u/f9LHodD0cOId_q2gKdFZ3039vsgPIArtLjfTrkmuejmIIy6oIXv6qQ559R4" target="_blank" rel="noopener">MAX</a>
+            <a href="https://www.instagram.com/danilenkonikita5/" target="_blank" rel="noopener">Instagram</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-giant" id="footer-giant" aria-hidden="true"><span>Даниленко</span></div>
+      <div class="frame footer-end">
+        <span>© 2026 Никита Даниленко</span>
+        <span>Ведущий и режиссёр праздников · Хабаровск</span>
+        <a href="#top" class="to-top">Наверх <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+      </div>
+    </footer>
+  </main>
+
+  <dialog id="portrait" aria-label="Детская фотография Никиты">
+    <button class="close" type="button" aria-label="Закрыть фотографию"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+    <img src="assets/media/childhood.jpg" alt="Никита в детстве в костюме и с бабочкой" width="553" height="740" loading="lazy">
+  </dialog>
+
+  <dialog id="booking" aria-labelledby="booking-title">
+    <div class="booking-inner">
+      <button class="close" type="button" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+      <form id="brief" novalidate>
+        <p class="kicker"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg>Заявка</p>
+        <h2 id="booking-title">Обсудим <em>дату?</em></h2>
+        <p class="booking-lead">Заполните то, что уже знаете, и&nbsp;выберите мессенджер.</p>
+        <label>Что планируете?
+          <span class="select"><select name="occasion">
+            <option value="">Выберите формат</option>
+            <option>День рождения или юбилей</option>
+            <option>Свадьба</option>
+            <option>Корпоратив</option>
+            <option>Новогодний корпоратив</option>
+            <option>Детский праздник</option>
+            <option>Другое мероприятие</option>
+          </select></span>
+        </label>
+        <div class="pair">
+          <label>Дата<input type="date" name="date"></label>
+          <label>Сколько гостей?<input type="number" placeholder="Например, 40" name="guests" min="1" inputmode="numeric"></label>
+        </div>
+        <fieldset class="coverage">
+          <legend>Что ещё понадобится?</legend>
+          <label><input type="checkbox" name="extras" value="звуковое оборудование"><span>Звук и техника</span></label>
+          <label><input type="checkbox" name="extras" value="персональный трек"><span>Личный трек</span></label>
+          <label><input type="checkbox" name="extras" value="фотозона"><span>Фотозона</span></label>
+          <label><input type="checkbox" name="coverage" value="фото"><span>Фото</span></label>
+          <label><input type="checkbox" name="coverage" value="видео"><span>Видео</span></label>
+          <label><input type="checkbox" name="coverage" value="рилсы"><span>Рилсы</span></label>
+        </fieldset>
+        <label>Площадка и пожелания<textarea name="notes" rows="3" maxlength="700" placeholder="Где встречаемся и что важно учесть?"></textarea></label>
+        <div class="choice" role="group" aria-label="Открыть заявку в мессенджере">
+          <a class="pill filled" id="to-tg" target="_blank" rel="noopener noreferrer" href="https://t.me/NIKITADANILENKO5"><svg class="icon" aria-hidden="true"><use href="#tg"/></svg>Telegram</a>
+          <a class="pill" id="to-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/79098435385"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
+          <button type="button" class="pill" id="to-max" aria-controls="max-panel"><svg class="icon" aria-hidden="true"><use href="#max"/></svg>MAX</button>
+        </div>
+      </form>
+      <div id="max-panel" hidden>
+        <h2 id="max-title">Заявка в <em>MAX</em></h2>
+        <p id="max-hint" role="status">Скопируйте сообщение, откройте мой чат в MAX и вставьте текст.</p>
+        <textarea id="max-message" rows="6" readonly aria-label="Сообщение для Никиты"></textarea>
+        <div class="max-actions">
+          <button type="button" class="pill filled" id="max-copy" aria-describedby="max-hint">Скопировать</button>
+          <a class="pill" id="max-chat" href="https://max.ru/u/f9LHodD0cOId_q2gKdFZ3039vsgPIArtLjfTrkmuejmIIy6oIXv6qQ559R4" target="_blank" rel="noopener noreferrer" aria-label="Открыть чат с Никитой Даниленко в MAX"><svg class="icon" aria-hidden="true"><use href="#max"/></svg>Открыть MAX</a>
+        </div>
+        <button type="button" id="max-back">Вернуться к заявке</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
