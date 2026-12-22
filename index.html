@@ -15,9 +15,9 @@
   <link rel="preload" href="assets/fonts/cormorant-garamond-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <script defer src="vendor/lenis.min.js"></script>
-  <script defer src="app.js?v=2"></script>
+  <script defer src="app.js?v=3"></script>
 </head>
 <body>
 
@@ -137,9 +137,6 @@
           </figure>
           <figure class="shot shot-laugh" data-reveal style="--d:.14s">
             <div class="shot-img wipe"><img src="assets/media/laughter-6642.webp" width="1086" height="1448" loading="lazy" decoding="async" alt="Никита смеётся вместе с гостьей на празднике"></div>
-            <figcaption class="script caption-laugh" aria-hidden="true">бла-бла-бла
-              <svg viewBox="0 0 165 32" preserveAspectRatio="none" fill="none"><path d="M3 25 Q61 10 151 7 C106 9 44 14 12 20 Q108 11 162 12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </figcaption>
           </figure>
           <figure class="polaroid" data-reveal style="--d:.26s">
             <div class="polaroid-card">
@@ -208,7 +205,7 @@
             <p class="kicker kicker-light"><span class="disc-dot" aria-hidden="true"></span>Фонотека</p>
             <h2 class="display display-light" id="fono-title">Личная <em>фонотека</em></h2>
           </div>
-          <p class="fono-lead">Видео и&nbsp;кадры, которые не&nbsp;вошли в&nbsp;остальные разделы. Потяните сцену, чтобы повернуть кейсы, и&nbsp;нажмите на&nbsp;любой — внутри диск и&nbsp;сам альбом.</p>
+          <p class="fono-lead">Видео, которое не&nbsp;вошло в&nbsp;остальные разделы. Нажмите на&nbsp;кейс — внутри диск и&nbsp;сам альбом.</p>
         </div>
 
         <div class="case-stage" id="case-stage" aria-label="3D-библиотека кейсов">
@@ -224,7 +221,7 @@
             <button class="layout-tab" type="button" role="tab" aria-selected="false" data-layout="arc">Арка</button>
           </div>
           <p class="fono-hint"><svg class="icon" aria-hidden="true"><use href="#drag"/></svg><span class="hint-long">Тяните сцену · нажмите на кейс</span><span class="hint-short">Нажмите на кейс</span></p>
-          <p class="fono-count" aria-hidden="true">7 альбомов</p>
+          <p class="fono-count" id="fono-count" aria-hidden="true">2 альбома</p>
         </div>
 
         <aside class="case-view" id="case-view" aria-label="Открытый альбом" inert>
@@ -300,7 +297,6 @@
                 <div class="format-panel-inner">
                   <img class="format-inline" src="assets/media/birthday-9642.webp" width="1200" height="1600" loading="lazy" decoding="async" alt="Никита в бордовой рубашке и чёрном пиджаке держит красную ленту у ёлки">
                   <p>Напомню о&nbsp;самых ярких моментах вашей жизни и&nbsp;добавлю к&nbsp;ним ещё один.</p>
-                  <button class="text-link" type="button" data-book>Обсудить формат <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></button>
                 </div>
               </div>
             </div>
@@ -310,7 +306,6 @@
                 <div class="format-panel-inner">
                   <img class="format-inline" src="assets/media/wedding.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="Никита в пиджаке на фоне жемчужных нитей">
                   <p>Проведу вас по&nbsp;страницам вашей истории любви и&nbsp;помогу красиво открыть новую главу.</p>
-                  <button class="text-link" type="button" data-book>Обсудить формат <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></button>
                 </div>
               </div>
             </div>
@@ -320,7 +315,6 @@
                 <div class="format-panel-inner">
                   <img class="format-inline" src="assets/media/lights.webp" width="1500" height="2001" loading="lazy" decoding="async" alt="Гости в зале">
                   <p>Организую ту самую встречу с&nbsp;коллегами, которую захочется продлить.</p>
-                  <button class="text-link" type="button" data-book>Обсудить формат <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></button>
                 </div>
               </div>
             </div>
@@ -330,7 +324,6 @@
                 <div class="format-panel-inner">
                   <img class="format-inline" src="assets/media/pearls.webp" width="1000" height="1334" loading="lazy" decoding="async" alt="Никита дурачится">
                   <p>Превращу детские фантазии в&nbsp;настоящее приключение, где каждый станет главным героем.</p>
-                  <button class="text-link" type="button" data-book>Обсудить формат <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></button>
                 </div>
               </div>
             </div>

@@ -53,51 +53,6 @@
       cover: 'assets/covers/case-02-guests.webp',
       meta: ['00:14', 'гости и зал'],
       media: { type: 'video', src: 'assets/media/guests.mp4', vtt: 'assets/media/guests.vtt', poster: 'assets/media/guests-poster.webp' }
-    },
-    {
-      id: 'afisha', code: 'ND–003', no: '003', cat: 'Фото', kind: 'Портрет для афиши',
-      title: 'Афиша',
-      short: 'Бордовая рубашка, чёрный пиджак и жемчужные нити.',
-      desc: 'Портрет для афиши: бордовая рубашка, чёрный пиджак и жемчужные нити. Взгляд человека, который уже знает, как пройдёт вечер.',
-      cover: 'assets/covers/case-03-afisha.webp',
-      meta: ['портрет', 'для афиши'],
-      media: { type: 'image', src: 'assets/media/nikita.webp', alt: 'Никита в бордовой рубашке и чёрном пиджаке на фоне жемчужных нитей' }
-    },
-    {
-      id: 'newyear', code: 'ND–004', no: '004', cat: 'Фото', kind: 'Новогодний вечер',
-      title: 'Новогодний вечер',
-      short: 'Ёлка, красная лента и бордовая рубашка.',
-      desc: 'Ёлка, красная лента и бордовая рубашка. Новогодний вечер, который получился почти семейным.',
-      cover: 'assets/covers/case-04-newyear.webp',
-      meta: ['портрет', 'новый год'],
-      media: { type: 'image', src: 'assets/media/img-9649.webp', alt: 'Никита в чёрном пиджаке и с красной лентой у нарядной ёлки' }
-    },
-    {
-      id: 'pearls', code: 'ND–005', no: '005', cat: 'Фото', kind: 'Закулисье',
-      title: 'Жемчуг',
-      short: 'Шутливая секунда с нитями жемчуга.',
-      desc: 'Шутливая секунда с нитями жемчуга. Тот случай, когда образ говорит громче любого тоста.',
-      cover: 'assets/covers/case-05-pearls.webp',
-      meta: ['кадр', 'закулисье'],
-      media: { type: 'image', src: 'assets/media/img-9543.webp', alt: 'Никита шутливо закусывает нити жемчуга' }
-    },
-    {
-      id: 'pause', code: 'ND–006', no: '006', cat: 'Фото', kind: 'Пауза между шутками',
-      title: 'Пауза',
-      short: 'Моя любимая секунда на сцене — тишина перед аплодисментами.',
-      desc: 'Пауза между шуткой и аплодисментами — моя любимая секунда на сцене. Кадр, в котором тишина почти слышна.',
-      cover: 'assets/covers/case-06-pause.webp',
-      meta: ['кадр', 'портрет'],
-      media: { type: 'image', src: 'assets/media/pause.webp', alt: 'Портрет Никиты за нитями жемчуга' }
-    },
-    {
-      id: 'evening', code: 'ND–007', no: '007', cat: 'Фото', kind: 'Камерный вечер',
-      title: 'Вечер у рояля',
-      short: 'Кресло у рояля, тёплый свет и ёлка в игрушках.',
-      desc: 'Кресло у рояля, тёплый свет и ёлка в игрушках. Камерный вечер, где музыканты и гости дышат в одном ритме.',
-      cover: 'assets/covers/case-07-piano.webp',
-      meta: ['кадр', 'вечер'],
-      media: { type: 'image', src: 'assets/media/evening.webp', alt: 'Никита сидит в кресле у рояля рядом с нарядной ёлкой' }
     }
   ];
 
@@ -118,6 +73,12 @@
     const n = ALBUMS.length;
     const total = String(n).padStart(2, '0');
     const pad = v => String(v).padStart(2, '0');
+    const countEl = $('#fono-count');
+    if (countEl) {
+      const last = n % 10;
+      const word = n === 1 ? 'альбом' : (last >= 2 && last <= 4 && (n < 12 || n > 14)) ? 'альбома' : 'альбомов';
+      countEl.textContent = `${n} ${word}`;
+    }
 
     worldEl.innerHTML = ALBUMS.map((a, i) => `
       <article class="case" data-id="${a.id}" data-i="${i}" style="z-index:${i + 1}">
@@ -181,7 +142,7 @@
         W, H, cw, narrow,
         fit: clamp(W / 1440, 0.64, 1.12),
         fy: clamp(H / 900, 0.74, 1),
-        cy: H * (narrow ? 0.055 : 0.072),
+        cy: H * (narrow ? (n <= 2 ? 0.075 : 0.055) : 0.072),
         mx: narrow ? clamp((W * 0.5 - cw * 0.62) / (cw * 3), 0.2, 1.05) : 0
       };
     }
@@ -190,6 +151,32 @@
       const { cw, fit, fy, cy, mx, narrow } = E;
       const t = i - (n - 1) / 2;
       const a = t / ((n - 1) / 2);
+      /* Два кейса (только видео): раскладки крупнее и симметричнее — без «толпы». */
+      if (n <= 2) {
+        const l = i ? 1 : -1;
+        if (narrow) {
+          if (name === 'wave') {
+            return { x: l * cw * 0.47, y: cy + l * cw * 0.34, z: (i ? 0.24 : 0.12) * cw, rx: 5 + i * 3, ry: -l * 22, rz: l * 6, s: 1.10, o: 1 };
+          }
+          if (name === 'shelf') {
+            return { x: l * cw * 0.55, y: cy + l * cw * 0.10, z: (i ? -0.08 : 0.08) * cw, rx: 2 + i * 3, ry: -l * 18, rz: l * 3, s: 1.12, o: 1 };
+          }
+          if (name === 'arc') {
+            return { x: l * cw * 0.64, y: cy + cw * 0.08, z: cw * 0.26, rx: 6, ry: -l * 20, rz: -l * 7, s: 1.08, o: 1 };
+          }
+          return { x: l * cw * 0.51, y: cy + l * cw * 0.31, z: (i ? 0.12 : -0.04) * cw, rx: 3 + i * 2, ry: i ? 12 : -8, rz: i ? 4 : -5, s: 1.10, o: 1 };
+        }
+        if (name === 'wave') {
+          return { x: l * cw * 0.67 * fit, y: cy + l * cw * 0.34 * fy, z: (i ? 0.34 : 0.18) * cw, rx: 5 + i * 3, ry: -l * 22, rz: l * 6, s: 1.40, o: 1 };
+        }
+        if (name === 'shelf') {
+          return { x: l * cw * 0.78 * fit, y: cy + l * cw * 0.10 * fy, z: (i ? -0.12 : 0.08) * cw, rx: 2 + i * 3, ry: -l * 20, rz: l * 2.4, s: 1.42, o: 1 };
+        }
+        if (name === 'arc') {
+          return { x: l * cw * 0.95 * fit, y: cy + cw * 0.22, z: cw * 0.30, rx: 6, ry: -l * 24, rz: -l * 12, s: 1.38, o: 1 };
+        }
+        return { x: l * cw * 0.75 * fit, y: cy + l * cw * 0.26 * fy, z: (i ? 0.16 : -0.06) * cw, rx: 3 + i * 2.5, ry: i ? 8 : -8, rz: i ? 4 : -4, s: 1.42, o: 1 };
+      }
       if (narrow) {
         if (name === 'wave') {
           return {

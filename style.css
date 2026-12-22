@@ -147,8 +147,8 @@ html.menu-open .menu-btn span:nth-child(2){top:21.5px;transform:rotate(-45deg);}
 .hero-rim{position:absolute;inset:-1px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 56%,rgba(241,171,183,.55) 68%,rgba(165,191,210,.45) 75%,transparent 86%);
   -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));animation:spin 46s linear infinite;}
 .hero-inner{position:relative;z-index:2;margin:auto 0;padding-top:4vh;text-align:center;}
-.hero-role{display:inline-flex;align-items:center;gap:10px;font:400 13.5px/1.2 var(--font-ui);letter-spacing:.05em;color:rgba(237,237,238,.76);}
-.hero-role .disc-dot{width:13px;height:13px;min-width:13px;min-height:13px;}
+.hero-role{display:inline-flex;align-items:center;gap:.62em;font:500 clamp(15px,1.45vw,21px)/1.2 var(--font-ui);letter-spacing:.045em;color:rgba(237,237,238,.88);}
+.hero-role .disc-dot{width:.82em;height:.82em;min-width:12px;min-height:12px;}
 .hero-title{margin-top:clamp(16px,2.4vh,28px);font-family:var(--font-display);font-weight:500;font-size:clamp(68px,14.6vw,224px);line-height:.8;letter-spacing:-.028em;text-wrap:balance;}
 .hero-title .line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em;}
 .hero-title .line-in{display:block;transform-origin:0 100%;padding-right:.04em;}
@@ -203,8 +203,6 @@ html.menu-open .menu-btn span:nth-child(2){top:21.5px;transform:rotate(-45deg);}
 .shot-stage img{object-position:50% 32%;}
 .shot-laugh{grid-column:6 / span 3;margin-top:clamp(36px,7vw,110px);}
 .shot-laugh .shot-img{aspect-ratio:3/4;}
-.caption-laugh{position:absolute;right:-.9em;top:-1.5em;font-size:clamp(24px,2.4vw,34px);color:var(--wine);transform:rotate(-5deg);white-space:nowrap;text-align:center;}
-.caption-laugh svg{position:absolute;left:8%;right:-8%;bottom:-12px;width:104%;height:18px;overflow:visible;}
 .polaroid{grid-column:9 / span 4;justify-self:end;width:min(100%,320px);margin-top:clamp(6px,2vw,26px);}
 .polaroid-card{background:#fbfaf8;padding:clamp(10px,1vw,14px) clamp(10px,1vw,14px) clamp(14px,1.2vw,18px);box-shadow:0 24px 54px -20px rgba(11,11,12,.36),0 2px 6px rgba(11,11,12,.08);border-radius:2px;transform:translate3d(0,var(--py,0px),0) rotate(3.2deg);}
 .early-print{display:block;width:100%;cursor:zoom-in;}
@@ -234,7 +232,7 @@ html.menu-open .menu-btn span:nth-child(2){top:21.5px;transform:rotate(-45deg);}
 .crew-item p{font-size:14.8px;line-height:1.6;color:var(--txt-on-light);}
 
 /* ───────────── FONOTEKA · 3D-архив (black, pinned) ───────────── */
-.fonoteka{position:relative;height:185vh;height:185svh;background:var(--ink);color:var(--milk);--focus:var(--pink);}
+.fonoteka{position:relative;height:165vh;height:165svh;background:var(--ink);color:var(--milk);--focus:var(--pink);}
 .fono-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;}
 .fono-bg{position:absolute;inset:0;z-index:0;background:
   radial-gradient(46% 60% at 16% 92%,rgba(102,28,55,.5),transparent 70%),
@@ -370,18 +368,15 @@ html.menu-open .menu-btn span:nth-child(2){top:21.5px;transform:rotate(-45deg);}
 .format-item{border-top:1px solid var(--line-light);}
 .format-item:last-child{border-bottom:1px solid var(--line-light);}
 .format-item h3{font:inherit;}
-.format-btn{width:100%;display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);padding:clamp(18px,2.1vw,28px) 0;text-align:left;font:300 clamp(27px,3.7vw,55px)/1.04 var(--font-ui);letter-spacing:-.03em;color:rgba(11,11,12,.27);transition:color .4s var(--ease);}
-.format-btn .disc-dot{width:.34em;height:.34em;min-width:10px;min-height:10px;opacity:.35;transition:opacity .4s;}
-.format-btn:hover{color:rgba(11,11,12,.6);}
+.format-btn{width:100%;display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);padding:clamp(18px,2.1vw,28px) 0;text-align:left;font:300 clamp(27px,3.7vw,55px)/1.04 var(--font-ui);letter-spacing:-.03em;color:rgba(11,11,12,.5);transition:color .4s var(--ease);}
+.format-btn .disc-dot{width:.34em;height:.34em;min-width:10px;min-height:10px;opacity:.6;transition:opacity .4s;}
+.format-btn:hover{color:rgba(11,11,12,.78);}
 .format-item.is-open .format-btn{color:var(--ink);}
 .format-item.is-open .format-btn .disc-dot{opacity:1;}
 .format-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease-io);}
 .format-item.is-open .format-panel{grid-template-rows:1fr;}
 .format-panel-inner{overflow:hidden;min-height:0;}
 .format-panel-inner p{max-width:44ch;padding-bottom:8px;font-size:17px;line-height:1.6;color:var(--txt-on-light);}
-.text-link{display:inline-flex;align-items:center;gap:7px;margin:12px 0 28px;padding-bottom:4px;border-bottom:1px solid rgba(11,11,12,.3);font:500 13.5px/1 var(--font-ui);color:var(--ink);transition:color .3s,border-color .3s;}
-.text-link:hover{color:var(--wine);border-color:var(--wine);}
-.text-link .icon{width:15px;height:15px;}
 .format-inline{display:none;}
 
 /* ───────────── FOOTER (wine, big type) ───────────── */
@@ -473,13 +468,16 @@ dialog .close .icon{width:18px;height:18px;}
   .about-lead .story{max-width:44ch;}
   .crew{grid-template-columns:1fr;}
   .crew-intro p{max-width:48ch;}
-  .fono-head{flex-direction:column;align-items:flex-start;gap:10px;padding-top:88px;}
+  .fono-head{flex-direction:column;align-items:flex-start;gap:10px;padding-top:96px;}
   .fono-lead{max-width:48ch;font-size:13.5px;}
   .fono-hint{display:inline-flex;}
   .fono-count{display:none;}
   .hint-long{display:none;}
   .hint-short{display:inline;}
-  .case-stage{--cw:clamp(116px,30vw,150px);}
+  .case-stage{--cw:clamp(128px,37vw,172px);}
+  /* В закрытой фонотеке диск не показываем: iOS Safari любит рисовать его
+     поверх соседних карточек из-за бага сортировки 3D-слоёв. */
+  .case:not(.is-open) .case-disc{display:none;}
   .case.is-open .case-front{transform:translateZ(9px) rotateY(-138deg);}
   .case-view{top:auto;left:10px;right:10px;bottom:10px;width:auto;height:min(74svh,660px);max-height:none;transform:translateY(30px);}
   .case-info{padding:16px 16px 14px;border-radius:18px;}
@@ -493,8 +491,7 @@ dialog .close .icon{width:18px;height:18px;}
   .format-media{display:none;}
   .format-inline{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 28%;border-radius:3px;margin-bottom:18px;}
   .format-btn{font-size:clamp(27px,7vw,48px);}
-  .format-panel-inner p{padding-bottom:0;}
-  .text-link{margin:2px 0 14px;padding:11px 0 9px;}
+  .format-panel-inner p{padding-bottom:18px;}
   .pill{min-height:44px;}
   .crew-partner{padding:9px 0 8px;}
   .footer-top{grid-template-columns:1fr;align-items:start;}
@@ -507,7 +504,6 @@ dialog .close .icon{width:18px;height:18px;}
   .about-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
   .shot-stage{grid-column:1 / 2;}
   .shot-laugh{grid-column:2 / 3;margin-top:24%;}
-  .caption-laugh{right:-.4em;top:-1.6em;font-size:24px;}
   .polaroid{grid-column:1 / -1;justify-self:end;width:min(64%,230px);margin-top:6px;}
   .stats{margin-top:56px;}
   .stat{padding-top:18px;padding-right:10px;}
@@ -519,14 +515,17 @@ dialog .close .icon{width:18px;height:18px;}
   .crew-item .disc-dot{grid-row:1 / span 2;margin-top:7px;}
   .crew-item h4{margin:0 0 6px;grid-column:2;}
   .crew-item p{grid-column:2;}
-  .fonoteka{height:172svh;}
-  .fono-head{padding-top:80px;}
+  .fonoteka{height:152svh;}
+  .fono-head{padding-top:98px;}
   .fono-head .display{font-size:clamp(34px,9vw,46px);}
   .fono-lead{font-size:12.5px;line-height:1.45;max-width:40ch;}
   .layouts{gap:2px;padding:3px;}
   .layout-tab{padding:10px 11px;font-size:12px;}
   .fono-count{font-size:11.5px;}
-  .fono-controls{gap:10px;bottom:14px;}
+  .fono-controls{flex-direction:column-reverse;align-items:center;gap:8px;bottom:12px;}
+  .fono-hint{font-size:12px;line-height:1;}
+  .formats{padding-top:98px;}
+  .footer{padding-top:104px;}
   .ticker{padding:16px 0;}
   .formats-head .display{font-size:clamp(38px,11vw,54px);}
   .format-btn{padding:16px 0;gap:10px;}
@@ -546,13 +545,13 @@ dialog .close .icon{width:18px;height:18px;}
 }
 @media (max-width:420px){
   .brand-name{display:none;}
-  .hero-role{font-size:12px;letter-spacing:.035em;}
+  .hero-role{font-size:clamp(14.5px,4.2vw,17px);letter-spacing:.03em;gap:.45em;}
   .hero-sub{font-size:13px;gap:8px;}
   .stat-num{font-size:54px;}
   .stat-label{font-size:11.5px;}
   .fono-lead{display:none;}
   .fono-head{gap:0;}
-  .case-stage{--cw:clamp(112px,31vw,138px);}
+  .case-stage{--cw:clamp(124px,35vw,150px);}
   .case-title{font-size:28px;}
   .case-foot .pill{padding:11px 16px;font-size:13px;}
   .round-btn{width:42px;height:42px;}
