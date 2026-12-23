@@ -413,6 +413,7 @@ dialog .close:hover{transform:rotate(90deg);}
 dialog .close .icon{width:18px;height:18px;}
 
 #booking{width:min(94vw,720px);max-height:92svh;border-radius:22px;background:var(--milk);color:var(--ink);overflow:hidden;box-shadow:0 50px 120px rgba(0,0,0,.55);--focus:var(--wine);}
+#booking [hidden]{display:none!important;}
 .booking-inner{position:relative;max-height:92svh;overflow-y:auto;overscroll-behavior:contain;padding:clamp(26px,4vw,48px) clamp(22px,4vw,52px) clamp(28px,4vw,44px);}
 .booking-inner > .close{position:absolute;right:clamp(14px,2vw,22px);top:clamp(14px,2vw,22px);background:rgba(11,11,12,.07);}
 .booking-inner > .close:hover{background:var(--ink);color:var(--milk);}
@@ -437,10 +438,21 @@ dialog .close .icon{width:18px;height:18px;}
 .coverage input:focus-visible + span{outline:2px solid var(--wine);outline-offset:3px;}
 #brief .choice{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;}
 #brief .choice .pill{padding:14px 22px;}
-#brief .choice .pill.filled{background:var(--ink);color:var(--milk);}
-#brief .choice .pill.filled:hover{background:var(--wine);}
+#brief .choice .pill.filled,.brief-next-row .pill.filled{background:var(--ink);color:var(--milk);}
+#brief .choice .pill.filled:hover,.brief-next-row .pill.filled:hover{background:var(--wine);}
 #brief .choice .pill:not(.filled){border-color:rgba(11,11,12,.22);color:var(--ink);}
 #brief .choice .pill:not(.filled):hover{border-color:var(--ink);background:rgba(11,11,12,.05);}
+.brief-next-row{margin-top:6px;}
+.brief-next-row .pill{width:100%;padding-left:20px;padding-right:20px;}
+.brief-next-row .pill .icon{width:17px;height:17px;}
+#brief .choice.send-options{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 20px;}
+#brief .choice.send-options .pill{width:100%;padding:16px 22px;font-size:15px;}
+.outgoing{margin-bottom:20px;padding:14px 16px;border:1px solid rgba(11,11,12,.16);border-radius:14px;background:#faf9f8;}
+.outgoing-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;font:500 11.5px/1.2 var(--font-ui);letter-spacing:.04em;text-transform:uppercase;color:rgba(11,11,12,.55);}
+#send-copy{padding:7px 0;border-bottom:1px solid rgba(11,11,12,.3);font:500 12.5px/1.1 var(--font-ui);letter-spacing:.01em;text-transform:none;color:var(--ink);cursor:pointer;transition:color .25s,border-color .25s;}
+#send-copy:hover{color:var(--wine);border-color:var(--wine);}
+#send-preview{margin:0;white-space:pre-line;font:400 14.5px/1.5 var(--font-ui);color:rgba(11,11,12,.82);}
+.send-status{min-height:19px;margin:12px 0 0;font-size:13.5px;line-height:1.45;color:var(--txt-on-light);}
 #max-panel h2{margin-bottom:12px;}
 #max-hint{margin-bottom:14px;font-size:14.5px;line-height:1.55;color:var(--txt-on-light);}
 #max-message{height:auto;min-height:140px;padding:14px;border:1px solid rgba(11,11,12,.18);border-radius:12px;font-size:14.5px;line-height:1.5;background:#faf9f8;resize:none;overflow:hidden;}
@@ -449,8 +461,8 @@ dialog .close .icon{width:18px;height:18px;}
 #max-panel .pill.filled:hover{background:var(--wine);}
 #max-panel .pill:not(.filled){border-color:rgba(11,11,12,.22);color:var(--ink);}
 #max-panel .pill:not(.filled):hover{border-color:var(--ink);}
-#max-back{margin-top:18px;padding-bottom:4px;border-bottom:1px solid rgba(11,11,12,.3);font:500 13.5px/1 var(--font-ui);color:var(--ink);}
-#max-back:hover{color:var(--wine);border-color:var(--wine);}
+#send-back,#max-back{margin-top:18px;padding-bottom:4px;border-bottom:1px solid rgba(11,11,12,.3);font:500 13.5px/1 var(--font-ui);color:var(--ink);}
+#send-back:hover,#max-back:hover{color:var(--wine);border-color:var(--wine);}
 
 /* ───────────── Адаптив ───────────── */
 @media (max-width:1180px){
@@ -534,6 +546,7 @@ dialog .close .icon{width:18px;height:18px;}
   .booking-inner{padding:24px 20px 26px;}
   #brief .pair{grid-template-columns:1fr;gap:0;}
   #brief .choice .pill{padding:12px 16px;font-size:13px;}
+  .brief-next-row .pill{font-size:14px;gap:8px;padding-left:14px;padding-right:14px;}
   .hero-foot{grid-template-columns:1fr auto;}
   .scroll-cue{display:none;}
   .hero-place{order:1;}

@@ -15,9 +15,9 @@
   <link rel="preload" href="assets/fonts/cormorant-garamond-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <script defer src="vendor/lenis.min.js"></script>
-  <script defer src="app.js?v=4"></script>
+  <script defer src="app.js?v=5"></script>
 </head>
 <body>
 
@@ -370,50 +370,70 @@
   <dialog id="booking" aria-labelledby="booking-title">
     <div class="booking-inner">
       <button class="close" type="button" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
-      <form id="brief" novalidate>
-        <p class="kicker"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg>Заявка</p>
-        <h2 id="booking-title">Обсудим <em>дату?</em></h2>
-        <p class="booking-lead">Заполните то, что уже знаете, и&nbsp;выберите мессенджер.</p>
-        <label>Что планируете?
-          <span class="select"><select name="occasion">
-            <option value="">Выберите формат</option>
-            <option>День рождения или юбилей</option>
-            <option>Свадьба</option>
-            <option>Корпоратив</option>
-            <option>Новогодний корпоратив</option>
-            <option>Детский праздник</option>
-            <option>Другое мероприятие</option>
-          </select></span>
-        </label>
-        <div class="pair">
-          <label>Дата<input type="date" name="date"></label>
-          <label>Сколько гостей?<input type="number" placeholder="Например, 40" name="guests" min="1" inputmode="numeric"></label>
+      <form id="brief">
+        <div id="brief-fields">
+          <p class="kicker"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg>Заявка · шаг 1 из 2</p>
+          <h2 id="booking-title">Обсудим <em>дату?</em></h2>
+          <p class="booking-lead">Ответьте на&nbsp;пару вопросов — я&nbsp;соберу сообщение, а&nbsp;вы&nbsp;отправите его в&nbsp;удобном мессенджере.</p>
+          <label>Что планируете?
+            <span class="select"><select name="occasion" required>
+              <option value="">Выберите формат</option>
+              <option>День рождения или юбилей</option>
+              <option>Свадьба</option>
+              <option>Корпоратив</option>
+              <option>Новогодний корпоратив</option>
+              <option>Детский праздник</option>
+              <option>Другое мероприятие</option>
+            </select></span>
+          </label>
+          <div class="pair">
+            <label>Дата<input type="date" name="date"></label>
+            <label>Сколько гостей?<input type="number" placeholder="Например, 40" name="guests" min="1" inputmode="numeric"></label>
+          </div>
+          <fieldset class="coverage">
+            <legend>Что ещё понадобится?</legend>
+            <label><input type="checkbox" name="extras" value="звуковое оборудование"><span>Звук и техника</span></label>
+            <label><input type="checkbox" name="extras" value="персональный трек"><span>Личный трек</span></label>
+            <label><input type="checkbox" name="extras" value="фотозона"><span>Фотозона</span></label>
+            <label><input type="checkbox" name="coverage" value="фото"><span>Фото</span></label>
+            <label><input type="checkbox" name="coverage" value="видео"><span>Видео</span></label>
+            <label><input type="checkbox" name="coverage" value="рилсы"><span>Рилсы</span></label>
+          </fieldset>
+          <label>Площадка и пожелания<textarea name="notes" rows="3" maxlength="700" placeholder="Где встречаемся и что важно учесть?"></textarea></label>
+          <div class="brief-next-row">
+            <button class="pill filled pill-lg" type="submit" id="brief-next"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg>Далее — выбрать мессенджер</button>
+          </div>
         </div>
-        <fieldset class="coverage">
-          <legend>Что ещё понадобится?</legend>
-          <label><input type="checkbox" name="extras" value="звуковое оборудование"><span>Звук и техника</span></label>
-          <label><input type="checkbox" name="extras" value="персональный трек"><span>Личный трек</span></label>
-          <label><input type="checkbox" name="extras" value="фотозона"><span>Фотозона</span></label>
-          <label><input type="checkbox" name="coverage" value="фото"><span>Фото</span></label>
-          <label><input type="checkbox" name="coverage" value="видео"><span>Видео</span></label>
-          <label><input type="checkbox" name="coverage" value="рилсы"><span>Рилсы</span></label>
-        </fieldset>
-        <label>Площадка и пожелания<textarea name="notes" rows="3" maxlength="700" placeholder="Где встречаемся и что важно учесть?"></textarea></label>
-        <div class="choice" role="group" aria-label="Открыть заявку в мессенджере">
-          <a class="pill filled" id="to-tg" target="_blank" rel="noopener noreferrer" href="https://t.me/NIKITADANILENKO5"><svg class="icon" aria-hidden="true"><use href="#tg"/></svg>Telegram</a>
-          <a class="pill" id="to-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/79098435385"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
-          <button type="button" class="pill" id="to-max" aria-controls="max-panel"><svg class="icon" aria-hidden="true"><use href="#max"/></svg>MAX</button>
+        <div id="send-panel" hidden>
+          <p class="kicker"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg>Заявка · шаг 2 из 2</p>
+          <h2 id="send-title">Куда <em>отправить?</em></h2>
+          <p class="booking-lead">Выберите мессенджер — откроется чат с&nbsp;готовым сообщением из&nbsp;ваших ответов, останется нажать «Отправить».</p>
+          <div class="choice send-options" role="group" aria-label="Выберите мессенджер">
+            <a class="pill filled" id="to-tg" target="_blank" rel="noopener noreferrer" href="https://t.me/NIKITADANILENKO5"><svg class="icon" aria-hidden="true"><use href="#tg"/></svg>Отправить в Telegram</a>
+            <a class="pill" id="to-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/79098435385"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg>Отправить в WhatsApp</a>
+            <button type="button" class="pill" id="to-max" aria-controls="max-panel"><svg class="icon" aria-hidden="true"><use href="#max"/></svg>Отправить в MAX</button>
+          </div>
+          <div class="outgoing">
+            <div class="outgoing-head">
+              <span>Что отправится</span>
+              <button type="button" id="send-copy">Скопировать</button>
+            </div>
+            <p id="send-preview"></p>
+          </div>
+          <p class="send-status" id="send-status" role="status" aria-live="polite"></p>
+          <button type="button" id="send-back">Изменить ответы</button>
         </div>
       </form>
       <div id="max-panel" hidden>
-        <h2 id="max-title">Заявка в <em>MAX</em></h2>
+        <p class="kicker"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg>Заявка · шаг 2 из 2</p>
+        <h2 id="max-title">Отправка в <em>MAX</em></h2>
         <p id="max-hint" role="status">Скопируйте сообщение, откройте мой чат в MAX и вставьте текст.</p>
         <textarea id="max-message" rows="6" readonly aria-label="Сообщение для Никиты"></textarea>
         <div class="max-actions">
           <button type="button" class="pill filled" id="max-copy" aria-describedby="max-hint">Скопировать</button>
           <a class="pill" id="max-chat" href="https://max.ru/u/f9LHodD0cOId_q2gKdFZ3039vsgPIArtLjfTrkmuejmIIy6oIXv6qQ559R4" target="_blank" rel="noopener noreferrer" aria-label="Открыть чат с Никитой Даниленко в MAX"><svg class="icon" aria-hidden="true"><use href="#max"/></svg>Открыть MAX</a>
         </div>
-        <button type="button" id="max-back">Вернуться к заявке</button>
+        <button type="button" id="max-back">Назад к выбору мессенджера</button>
       </div>
     </div>
   </dialog>

@@ -672,11 +672,13 @@
      ДИАЛОГИ: ПОРТРЕТ И ЗАЯВКА
      ========================================================================== */
   const booking = $('#booking'), brief = $('#brief'), maxPanel = $('#max-panel');
+  const fieldsStep = $('#brief-fields'), sendPanel = $('#send-panel'), sendPreview = $('#send-preview');
   const maxMessage = $('#max-message'), maxCopy = $('#max-copy'), maxHint = $('#max-hint');
+  const sendCopy = $('#send-copy'), sendStatus = $('#send-status');
   const bookingInner = booking ? $('.booking-inner', booking) : null;
   const maxInstructions = maxHint ? maxHint.textContent : '';
   const messengers = brief ? $$('.choice a', brief) : [];
-  const greeting = 'Никита, здравствуйте! Хочу обсудить мероприятие. Когда вам удобно?';
+  const greeting = 'Здравствуйте, Никита! Хочу взять ваши услуги ведущего.';
 
   $$('a[href^="https://t.me/"], a[href^="https://wa.me/"]').forEach(link => {
     if (link.closest('#booking')) return;
@@ -695,74 +697,130 @@
     const list = arr => {
       try { return new Intl.ListFormat('ru').format(arr); } catch (err) { return arr.join(', '); }
     };
-    const lines = ['Никита, здравствуйте!', 'Хочу обсудить мероприятие.'];
+    const lines = [greeting, '', 'Анкета:'];
     const occasion = get('occasion');
-    if (occasion && occasion !== 'Другое мероприятие') lines.push('Формат — ' + occasion.toLowerCase() + '.');
-    if (when) lines.push('Дата — ' + when.replace(/\.$/, '') + '.');
+    if (occasion) lines.push('• Формат — ' + occasion);
+    if (when) lines.push('• Дата — ' + when);
     const guests = get('guests').trim();
-    if (guests) lines.push('Гостей — ' + guests + '.');
-    if (coverage.length) lines.push('Съёмка — ' + list(coverage) + '.');
-    if (extras.length) lines.push('Также интересуют услуги команды — ' + list(extras) + '.');
-    const notes = get('notes').trim();
-    if (notes) lines.push(notes);
-    lines.push(when ? 'Подскажите, вы свободны в этот день?' : 'Когда удобно обсудить детали?');
+    if (guests) lines.push('• Гостей — ' + guests);
+    if (coverage.length) lines.push('• Съёмка — ' + list(coverage));
+    if (extras.length) lines.push('• Дополнительно — ' + list(extras));
+    const notes = get('notes').trim().replace(/\s*\n\s*/g, ' ');
+    if (notes) lines.push('• Пожелания — ' + notes);
+    lines.push('');
+    lines.push(when ? 'Подскажите, пожалуйста, свободна ли эта дата.' : 'Когда вам удобно обсудить детали?');
     return lines.join('\n');
   }
 
   function updateLinks() {
     if (!brief) return;
-    const text = encodeURIComponent(bookingMessage());
+    const message = bookingMessage();
+    const text = encodeURIComponent(message);
     for (const link of messengers) link.search = '?text=' + text;
+    if (sendPreview) sendPreview.textContent = message;
   }
 
-  function showMaxPanel(open) {
-    if (!brief || !maxPanel) return;
-    brief.hidden = open;
-    maxPanel.hidden = !open;
-    booking.setAttribute('aria-labelledby', open ? 'max-title' : 'booking-title');
+  function legacyCopy(text) {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+    document.body.appendChild(area);
+    area.select();
+    area.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    area.remove();
+    return ok;
+  }
+
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (err) { /* пробуем запасной способ */ }
+    return legacyCopy(text);
+  }
+
+  function showStep(step) {
+    if (!booking || !brief || !maxPanel) return;
+    const isMax = step === 'max', isSend = step === 'send', isFields = step === 'fields';
+    if (fieldsStep) fieldsStep.hidden = !isFields;
+    if (sendPanel) sendPanel.hidden = !isSend;
+    maxPanel.hidden = !isMax;
+    booking.setAttribute('aria-labelledby', isMax ? 'max-title' : isSend ? 'send-title' : 'booking-title');
     if (bookingInner) bookingInner.scrollTop = 0;
-    if (open) {
+    if (sendStatus) sendStatus.textContent = '';
+    if (isMax) {
       maxMessage.value = bookingMessage();
       maxMessage.style.height = 'auto';
       maxMessage.style.height = (maxMessage.scrollHeight + 2) + 'px';
       maxMessage.scrollTop = 0;
       maxHint.textContent = maxInstructions;
       maxCopy.focus({ preventScroll: true });
-    } else if (booking.open) {
-      const toMax = $('#to-max');
-      if (toMax) toMax.focus({ preventScroll: true });
+    } else if (isSend) {
+      updateLinks();
+      const tg = $('#to-tg');
+      if (tg) tg.focus({ preventScroll: true });
+    } else if (isFields && booking.open) {
+      const first = $('select, input, textarea', fieldsStep || brief);
+      if (first) first.focus({ preventScroll: true });
     }
+  }
+
+  function requireFields() {
+    if (!brief || brief.checkValidity()) return true;
+    showStep('fields');
+    brief.reportValidity();
+    return false;
   }
 
   if (brief) {
     brief.addEventListener('input', updateLinks);
     brief.addEventListener('change', updateLinks);
-    brief.addEventListener('submit', ev => ev.preventDefault());
+    brief.addEventListener('submit', ev => {
+      ev.preventDefault();
+      if (!brief.checkValidity()) { brief.reportValidity(); return; }
+      updateLinks();
+      showStep('send');
+    });
     for (const link of messengers) {
       link.addEventListener('click', ev => {
-        if (!brief.reportValidity()) { ev.preventDefault(); return; }
+        if (!requireFields()) { ev.preventDefault(); return; }
         updateLinks();
       });
     }
     const toMax = $('#to-max');
-    if (toMax) toMax.addEventListener('click', () => { if (brief.reportValidity()) showMaxPanel(true); });
+    if (toMax) toMax.addEventListener('click', () => {
+      if (!requireFields()) return;
+      updateLinks();
+      showStep('max');
+    });
+    const sendBack = $('#send-back');
+    if (sendBack) sendBack.addEventListener('click', () => showStep('fields'));
     const maxBack = $('#max-back');
-    if (maxBack) maxBack.addEventListener('click', () => showMaxPanel(false));
+    if (maxBack) maxBack.addEventListener('click', () => showStep('send'));
+    if (sendCopy) sendCopy.addEventListener('click', async () => {
+      const text = bookingMessage();
+      const ok = await copyText(text);
+      if (!sendPanel || sendPanel.hidden || !sendStatus) return;
+      sendStatus.textContent = ok
+        ? 'Скопировано! Вставьте текст в чат с Никитой в любом мессенджере.'
+        : 'Не удалось скопировать автоматически. Выделите текст сообщения выше и скопируйте вручную.';
+    });
     if (maxCopy) maxCopy.addEventListener('click', async () => {
       const text = maxMessage.value;
-      try {
-        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('clipboard unavailable');
-        await navigator.clipboard.writeText(text);
-      } catch (err) {
-        if (maxPanel.hidden || maxMessage.value !== text) return;
+      const ok = await copyText(text);
+      if (maxPanel.hidden || maxMessage.value !== text) return;
+      if (ok) {
+        maxHint.textContent = 'Скопировано! Откройте MAX и вставьте сообщение в чат со мной.';
+      } else {
         maxMessage.focus();
         maxMessage.select();
         maxMessage.setSelectionRange(0, text.length);
         maxHint.textContent = 'Текст выделен. Выберите «Копировать», затем откройте MAX и вставьте сообщение.';
-        return;
-      }
-      if (!maxPanel.hidden && maxMessage.value === text) {
-        maxHint.textContent = 'Скопировано! Откройте MAX и вставьте сообщение в чат со мной.';
       }
     });
   }
@@ -774,11 +832,11 @@
     const min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     if (brief.elements.date) brief.elements.date.min = min;
     updateLinks();
-    showMaxPanel(false);
+    showStep('fields');
     if (!booking.open) booking.showModal();
     if (bookingInner) bookingInner.scrollTop = 0;
     lock.add('booking');
-    const first = $('select, input, textarea', brief);
+    const first = $('select, input, textarea', fieldsStep || brief);
     if (first) first.focus({ preventScroll: true });
   }
 
